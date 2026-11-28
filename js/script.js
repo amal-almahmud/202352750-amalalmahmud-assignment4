@@ -347,3 +347,48 @@ if (themeToggle) {
         }
     });
 }
+// Interactive contact card
+const contactCard = document.querySelector("#contact-card");
+
+if (contactCard) {
+    const front = contactCard.querySelector("#contact-card-front");
+    const back = contactCard.querySelector("#contact-card-back");
+    const returnButton = contactCard.querySelector("#contact-card-return");
+
+    if (front && back && returnButton) {
+        function setContactCardOpen(isOpen) {
+            contactCard.classList.toggle("is-flipped", isOpen);
+
+            front.setAttribute("aria-expanded", String(isOpen));
+            front.setAttribute("aria-hidden", String(isOpen));
+            front.toggleAttribute("inert", isOpen);
+
+            back.setAttribute("aria-hidden", String(!isOpen));
+            back.toggleAttribute("inert", !isOpen);
+
+            const focusTarget = isOpen
+                ? back.querySelector("a")
+                : front;
+
+            focusTarget?.focus({ preventScroll: true });
+        }
+
+        front.addEventListener("click", function () {
+            setContactCardOpen(true);
+        });
+
+        returnButton.addEventListener("click", function () {
+            setContactCardOpen(false);
+        });
+
+        contactCard.addEventListener("keydown", function (event) {
+            if (
+                event.key === "Escape" &&
+                contactCard.classList.contains("is-flipped")
+            ) {
+                event.preventDefault();
+                setContactCardOpen(false);
+            }
+        });
+    }
+}
