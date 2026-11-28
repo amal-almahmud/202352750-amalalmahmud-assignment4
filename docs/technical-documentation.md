@@ -2,10 +2,10 @@
 
 ## Project Structure
 
-- `index.html` contains the website content, sections, and theme button.
-- `css/styles.css` contains the design, animations, responsive layout, and light and dark themes.
-- `js/script.js` contains form validation, the typing effect, Skills circle interaction, GitHub API integration, and theme state management.
-- `assets/images/` contains project images, including the Study Planner website screenshot.
+- `index.html` contains the website content and sections.
+- `css/styles.css` contains the design, themes, animations, and responsive layout.
+- `js/script.js` contains form validation, the typing effect, Skills interactions, GitHub API integration, theme management, and contact card interactions.
+- `assets/images/` contains project screenshots.
 - `docs/` contains the technical documentation and AI usage report.
 - `README.md` contains the project description, setup instructions, and usage guide.
 
@@ -15,13 +15,11 @@ The website is a single HTML page with Home, About Me, Skills, Projects, and Con
 
 Semantic elements such as `header`, `nav`, `main`, `section`, and `footer` organize the content.
 
-The Skills section contains a central button and a list of six skills.
+The Skills section contains a central button and a list of six skills. The navigation includes a button for switching between light and dark themes.
 
-The navigation includes a button for switching between light and dark themes.
+The Projects section contains a Study Planner card linked to the deployed application. JavaScript creates the UniLink card using information from the GitHub API.
 
-The Projects section contains a Study Planner card that opens the deployed website. A UniLink card is generated using GitHub API data and opens the project repository.
-
-The Projects section also includes a loading status message and a retry button for failed API requests.
+The Contact section includes an interactive flip card above the contact form. Its front displays “Your next hello is one flip away.” Its back contains LinkedIn, GitHub, and email links.
 
 The contact form contains Name, Email, and Message fields. Each field has a label and an area for its error message.
 
@@ -29,23 +27,19 @@ The form uses `novalidate` so JavaScript can control how validation messages app
 
 ## CSS and Responsive Design
 
-Flexbox is used for the navigation bar and introductory buttons.
+Flexbox is used for the navigation bar and introductory buttons. CSS Grid is used for the Home layout and project cards.
 
-CSS Grid is used for the Home layout and project cards.
-
-CSS variables store shared colors, spacing, and other design values.
+CSS variables store shared design values and theme colors.
 
 The Skills labels are positioned around the central button. CSS transitions animate their movement when the circle opens or closes.
 
-Media queries at `768px` and `480px` adjust the layout, buttons, text sizes, and spacing.
+Media queries at `768px` and `480px` adjust layouts, text sizes, buttons, and spacing. On smaller screens, the Home section and project cards use one column, and navigation links can wrap.
 
-On smaller screens, the Home section changes to one column, navigation links can wrap, and the project cards appear in one column.
+The `dark-mode` class on the body applies dark theme styles.
 
-The typing card also uses smaller spacing and a smaller shadow to fit the available width.
+The contact card uses perspective, `rotateY()`, and `backface-visibility` to create its flip effect. Its colors adapt to the selected theme. A reduced-motion media query removes its transition when requested by the user's device settings.
 
-Dark theme styles use the `body.dark-mode` selector to change backgrounds, text, borders, and form colors.
-
-The UniLink card uses a navy CSS cover with a white U instead of an image file.
+The Study Planner card uses an actual screenshot. The UniLink cover displays a U using CSS.
 
 ## JavaScript
 
@@ -53,9 +47,9 @@ The UniLink card uses a navy CSS cover with a white U instead of an image file.
 
 JavaScript prevents the default form submission and checks the input values.
 
-It checks for empty fields, requires at least two letters in the name, rejects numbers in names, and checks the email format.
+The name must contain at least two letters. Arabic and English letters, spaces, apostrophes, and hyphens are supported. Numbers are rejected.
 
-Arabic and English letters are supported in the name field. The message must contain text rather than only spaces.
+The email must pass the browser's basic email format validation. The message must contain text rather than only spaces.
 
 If all fields are empty, one general message appears. Otherwise, errors appear below the affected fields.
 
@@ -63,58 +57,79 @@ After an invalid submission, focus moves to the first invalid field. Editing a f
 
 Valid input produces a thank-you message and clears the form.
 
-These combined conditions and validation steps provide the project's complex logic.
-
-The form is a demonstration only. It does not send information to a server or store submitted data.
+The form is a demonstration only. It does not send messages to a server or store submitted information.
 
 ### Typing Effect
 
 JavaScript uses `setTimeout` to display “Software Engineer” one letter at a time.
 
-After a pause, the complete phrase is cleared at once and the effect starts again.
+After a pause, the complete phrase is cleared, and the effect starts again.
 
 ### Skills Circle
 
 JavaScript adds or removes the `is-open` class to show or hide the skills.
 
-The circle supports mouse hover, clicking, tapping, and keyboard controls.
+The circle supports mouse hover, clicking, tapping, and keyboard controls. Enter or Space activates the focused button. Escape closes the circle.
 
-Enter or Space toggles the focused button. Escape closes the circle. Leaving the circle area with the mouse or selecting outside it also closes it.
+The circle also closes when the mouse or keyboard focus leaves it, or when the user selects an area outside it.
 
-The script updates `aria-expanded` and `aria-hidden` to match the open or closed state.
+The script updates `aria-expanded` and `aria-hidden` to match its state.
 
 ### GitHub API Integration
 
 The `loadUniLink()` function uses `fetch` with `async` and `await` to request UniLink repository information from the GitHub API.
 
-The returned name and description are displayed in a project card. The repository URL becomes the card's destination.
+The response provides the project name, description, and repository link. JavaScript creates the card using DOM methods and `textContent`.
 
-A loading message appears during the request. Failed requests display an error message and a retry button.
+The interface displays loading and error messages. A retry button allows another request after a failure.
 
-An `AbortController` cancels requests that take longer than 15 seconds.
-
-Before loading again, the previous UniLink card is removed to avoid duplicates. The Study Planner card remains in place.
+An `AbortController` stops the request after 15 seconds. Retrying replaces the previous UniLink card while keeping Study Planner visible.
 
 ### Theme State Management
 
-The `currentTheme` variable stores the selected theme.
+JavaScript tracks the selected theme and adds or removes the body's `dark-mode` class.
 
-The `renderTheme()` function adds or removes the `dark-mode` body class and updates the button text.
+The button label shows the next action: “Light mode” when the dark theme is active, and “Dark mode” when the light theme is active.
 
-In light mode, the button displays “Dark mode.” In dark mode, it displays “Light mode.”
+The selection is saved in `localStorage` using the key `amal-portfolio-theme` and restored when the page loads.
 
-The selected theme is saved in localStorage using the key `amal-portfolio-theme` and restored when the website is reopened.
+Storage access uses error handling so the theme button can still work if saving the preference is unavailable.
 
-Storage operations use `try/catch` so theme switching still works if browser storage is unavailable.
+### Contact Flip Card
+
+Selecting the front button adds the `is-flipped` class and reveals the contact links.
+
+The “Back to message” button or Escape while inside the card returns to the front.
+
+JavaScript updates `aria-expanded`, `aria-hidden`, and `inert` so the inactive face cannot receive keyboard focus.
+
+Opening the card moves focus to the first contact link. Closing it returns focus to the front button.
+
+LinkedIn and GitHub open in new tabs. The email link uses `mailto:` to open the visitor's configured email application.
+
+## Deployment
+
+The portfolio is deployed on Vercel and connected to the Assignment 4 GitHub repository's `main` branch.
+
+The website uses HTML, CSS, and vanilla JavaScript without package installation or a build step.
+
+Live website: https://amal-almahmud-portfolio.vercel.app/
 
 ## Testing
 
-The original Assignment 1 version was tested in Microsoft Edge using responsive DevTools. Navigation links, project images, the contact form, and browser Console were checked during development.
+Previous development checks covered contact form validation, navigation, project images, and the responsive Home layout. Five contact form tests passed during Assignment 3.
 
-For Assignment 2, contact form checks covered empty fields, invalid names, invalid email formats, missing messages, and valid submissions. Individual field feedback was also checked.
+For Assignment 4, AI-assisted checks were performed on the deployed website in desktop Chrome.
 
-After the responsive CSS changes, the Home section and navigation were visually checked in a small-screen browser preview. The navigation links, introductory buttons, and complete typing card were visible.
+These checks confirmed that:
 
-For Assignment 3, the contact form was tested again with empty fields, a one-letter name, an invalid email, a missing message, and valid input. All five tests produced the expected results.
+- The public website opened without requiring sign-in.
+- UniLink information loaded from the GitHub API.
+- The Study Planner screenshot loaded.
+- The contact card opened and closed.
+- The return button and Escape restored focus to the front button.
+- The contact links contained the intended addresses.
+- The theme button updated the appearance and its label.
+- The selected dark theme remained active after reloading.
+- The responsive layout was also tested at different screen sizes.
 
-Further testing is still needed for the Skills interaction in the mobile preview, all sections at specific screen widths, and the updated website in another browser.

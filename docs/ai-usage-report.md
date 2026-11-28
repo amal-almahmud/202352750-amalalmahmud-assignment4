@@ -4,133 +4,105 @@
 
 ### ChatGPT
 
-I used ChatGPT during Assignment 3 for planning, explanations, code generation, debugging, testing guidance, Git and GitHub guidance, and documentation support.
+I used ChatGPT for planning, explanations, code generation, code review, debugging, testing guidance, Git and GitHub guidance, deployment guidance, and documentation support.
 
-ChatGPT helped me:
+In Assignment 4, ChatGPT helped me build an interactive contact flip card, add my contact links, review repeated CSS rules, and deploy the portfolio on Vercel.
 
-- Explore API ideas and select the GitHub API for UniLink.
-- Display UniLink repository information inside the existing Projects section.
-- Update the Study Planner card with its deployed website link and actual screenshot.
-- Adjust project card structure, appearance, and displayed text.
-- Implement light and dark themes with a saved preference.
-- Change the theme button text to show the next available mode.
-- Review contact form testing steps.
-- Update the README, technical documentation, and AI usage report.
+ChatGPT also helped update the README and technical documentation and perform browser checks on the deployed website.
 
 ### Kilo Code
 
-Kilo Code was used during Assignment 1 to generate part of the original HTML and CSS foundation.
+Kilo Code was used in Assignment 1 to generate the initial HTML structure and responsive CSS.
 
-Assignment 3 builds on that earlier work. Its use is acknowledged here as part of the inherited project foundation.
+Assignment 4 retains parts of this earlier foundation. My AI assistance during the current phase came from ChatGPT.
 
 ## Usage Log
 
-This log covers Assignment 3.
-
-C01 identifies the complete conversation, including code revisions, Git guidance, testing guidance, and documentation drafts.
-
-A01–A03 identify three main AI-generated code outputs from that conversation. They refer to Assignment 3 outputs, not the artifacts from previous assignments.
-
 Exact model versions were not recorded.
 
-| ID | Date | Tool (model) | Purpose | Files affected | What I changed and how I verified it |
+C01 identifies the conversation covering this phase. A01–A03 identify the generated HTML, CSS, and JavaScript for the contact card.
+
+| ID | Date | Tool | Purpose | Files affected | What I changed and how I verified it |
 | --- | --- | --- | --- | --- | --- |
-| C01 | Latest assistance: 2026-11-21. Earlier message dates were not fully recorded. | ChatGPT (exact model not recorded) | Assignment 3 planning, API integration, project card updates, theme state management, debugging, testing guidance, Git guidance, and documentation. | index.html, css/styles.css, js/script.js, assets/images/study-planner.png, README.md, docs/technical-documentation.md, docs/ai-usage-report.md | I selected UniLink for the API feature, linked Study Planner to its deployed website, and added its actual screenshot. I requested changes to the cards, theme button labels, and documentation. I reviewed the displayed cards and successfully completed five contact form tests. |
-| A01 | Original generation date not separately recorded; included in C01. | ChatGPT (exact model not recorded) | JavaScript for loading UniLink information from the GitHub API, including loading feedback, error handling, timeout, and retry. | js/script.js | I integrated the API feature into the existing Projects section and requested a clickable card with a U cover and no language label. The repository information appeared in the browser. Failure, timeout, and retry tests have not been recorded as completed. |
-| A02 | Original generation date not separately recorded; included in C01. | ChatGPT (exact model not recorded) | CSS for the theme button and dark theme colors across the website. | css/styles.css | I added the styles to the existing stylesheet and connected them to the theme feature. A complete visual check of every component in both themes has not been recorded. |
-| A03 | Original generation date not separately recorded; included in C01. | ChatGPT (exact model not recorded) | JavaScript for theme state management and saving the preference using localStorage. | js/script.js | I requested a further change so dark mode displays a Light mode button and light mode displays a Dark mode button. I applied the revised renderTheme function. |
+| C01 | 2026-11-28 | ChatGPT | Phase 4 planning, contact card development, CSS review, debugging, testing guidance, Git guidance, Vercel deployment guidance, and documentation | index.html, css/styles.css, js/script.js, README.md, docs/technical-documentation.md, and docs/ai-usage-report.md | I selected the flip card idea, supplied my contact details, customized the front message, reviewed the result, and tested different screen sizes. ChatGPT also performed browser checks on the deployed website. |
+| A01 | 2026-11-28 | ChatGPT | Contact flip card HTML | index.html | I added the card above the existing contact form, included my LinkedIn, GitHub, and email links, and changed the front message to “Your next hello is one flip away.” The deployed card displayed the message and links. |
+| A02 | 2026-11-28 | ChatGPT | Contact flip card CSS | css/styles.css | I added styles for the two card faces and the flip transition. The card's appearance was reviewed, and AI-assisted browser checks confirmed that it adapted to the selected theme. |
+| A03 | 2026-11-28 | ChatGPT | Contact flip card JavaScript | js/script.js | I integrated the opening and closing behavior. AI-assisted browser checks confirmed the return button, Escape behavior, and focus movement between the card faces. |
 
 ## Benefits and Challenges
 
 ### Benefits
 
-AI helped me turn my API and theme ideas into features that fit the existing portfolio.
+AI helped me turn my contact card idea into an interactive feature that matched the portfolio.
 
-It helped me connect external repository data to the page and understand how loading messages, errors, and retry controls work.
+It helped me review repeated CSS rules, understand the flip effect, and connect the interface with JavaScript.
 
-AI also provided guidance for saving a theme preference, organizing Git changes, and updating the documentation.
+AI also helped me understand the deployment process and update the project documentation.
 
 ### Challenges
 
-Some AI suggestions were longer or more complicated than I wanted, especially the documentation.
+Some suggestions needed simplification to match the size of the project.
 
-The API code needed matching HTML elements before the UniLink card could appear.
+The contact card needed to work with both themes and fit different screen sizes.
 
-The Projects section initially had separate areas that did not match the layout I wanted. I requested one Projects section containing the two project cards.
+The stylesheet also contained repeated rules, so changes needed careful review to preserve the existing design.
 
-Card structure and styling also needed adjustments to address double borders and large gaps.
-
-The theme button initially kept the same text after switching modes. I requested that it show the next available mode instead.
+Another challenge was making sure the documentation described only the features and checks that were actually completed.
 
 ## Learning Outcomes
 
-Assignment 3 introduced me to requesting external data using fetch, async, and await, and displaying information from a JSON response.
+I learned how CSS perspective and transforms create a card flip effect.
 
-I practiced connecting JavaScript selectors to the correct HTML elements and updating page content dynamically.
+I also learned how JavaScript can control the visible card face and move keyboard focus when the card opens or closes.
 
-The theme feature helped me understand the difference between the current state stored in a JavaScript variable and the saved preference stored in localStorage.
+I improved my understanding of `aria-expanded`, `aria-hidden`, and `inert`.
 
-I also practiced distinguishing between a deployed project website and a GitHub repository link.
+I learned how to connect a GitHub repository to Vercel and identify the public production URL.
 
-The testing steps helped me check several validation conditions separately and compare the results with the expected feedback.
+I also improved my understanding of CSS organization, responsive testing, and technical documentation.
 
 ## Responsible Use and Modifications
 
-I selected the features and requested changes based on the appearance and behavior I wanted for my portfolio.
+I reviewed AI suggestions and integrated them into my existing portfolio.
 
-For the Projects section, I requested:
+I supplied my own LinkedIn, GitHub, and email details. I customized the front message to “Your next hello is one flip away.”
 
-- Study Planner to open its deployed website.
-- An actual Study Planner screenshot.
-- UniLink information to appear within the existing project cards.
-- A navy cover featuring the letter U.
-- Removal of the displayed programming language.
-- A clickable UniLink card that opens its GitHub repository.
-- A frontend prototype label that reflects the project's current status.
+I requested only the additional CSS needed for the card and asked for repeated styles to be reviewed.
 
-For the theme feature, I requested:
+I tested the responsive layout at different screen sizes.
 
-- Light and dark color schemes.
-- Saving the selected theme between visits.
-- A Light mode button when dark mode is active.
-- A Dark mode button when light mode is active.
+ChatGPT performed additional checks on the deployed website in desktop Chrome. These covered the contact card, focus movement, theme switching and persistence, UniLink data loading, and the Study Planner screenshot.
 
-I reused the contact form validation from Assignment 2 and tested it again during Assignment 3.
+The contact link addresses were checked. This did not include sending an email or verifying message delivery.
 
-The five completed tests covered empty fields, a one-letter name, an invalid email, a missing message, and valid input. All five produced the expected results.
-
-I also requested documentation that retained the previous structure and described the Assignment 3 changes.
-
-Further checks are still needed for API failure and retry behavior, theme persistence after reopening, the complete mobile layout, and another browser.
+Testing in another browser and checking the API failure and retry behavior remain outstanding.
 
 ## Innovation
 
-For the API feature, I chose to integrate UniLink repository information directly into the existing project cards instead of keeping a separate GitHub projects section.
+The contact flip card was based on my idea of showing a welcoming message first and revealing contact links when selected.
 
-I chose different destinations based on each project's status: Study Planner opens its deployed website, while UniLink opens its source repository and is described as a frontend prototype.
+The front displays “Your next hello is one flip away.” Selecting it reveals my LinkedIn, GitHub, and email links.
 
-I requested a simple U cover matching UniLink's visual identity.
+The card includes a return button, keyboard support, theme-compatible colors, and a reduced-motion adjustment for its transition.
 
-For state management, I chose a light and dark theme preference that can be saved between visits.
+This adds a personal interaction to the Contact section while keeping the contact information easy to access.
 
-I also requested that the theme button describe the next action. When the website is dark, the button displays Light mode; when it is light, the button displays Dark mode.
-
-These choices adapted the AI suggestions to my project content and preferred user experience.
+The Skills circle and persistent theme switching remain part of the portfolio from earlier phases.
 
 ## Individual Declaration
 
 **Name:** Amal Almahmud  
-**KFUPM ID:** 202352750  
+**KFUPM ID:** 202352750
 
-I used AI tools in Assignment 3.
+I used AI tools in this milestone.
 
-- **Tools and models:** ChatGPT; the exact model version was not recorded. Kilo Code contributed to the Assignment 1 foundation reused in this project; its model version was not recorded.
-- **Purposes:** Planning, explanations, code generation, debugging, testing guidance, Git and GitHub guidance, and documentation support.
-- **Parts of the deliverable affected:** index.html, css/styles.css, js/script.js, assets/images/study-planner.png, README.md, docs/technical-documentation.md, and docs/ai-usage-report.md.
-- **Usage Log IDs:** C01, A01, A02, A03
+- **Tools and models:** ChatGPT; exact model version not recorded. The project also retains an earlier foundation developed with Kilo Code during Assignment 1.
+- **Purposes:** Planning, explanations, code generation, code review, debugging, testing guidance, browser checks, Git and GitHub guidance, deployment guidance, and documentation support.
+- **Parts of the deliverable affected:** `index.html`, `css/styles.css`, `js/script.js`, `README.md`, `docs/technical-documentation.md`, and `docs/ai-usage-report.md`.
+- **Usage Log IDs:** C01, A01, A02, A03.
 
-> I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations.
 
-**Signature:** amal
+> I declare that the Usage Log and the attached evidence contain all of my AI use in this milestone, with complete and unedited conversations, and that I understand and can explain all AI-assisted content I contributed.
 
-**Date:** 2026/11/21
+**Signature:** amal 
+**Date:** 11/28
